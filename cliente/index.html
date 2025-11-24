@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat WebSocket</title>
+</head>
+<body>
+    <h2>Chat colaborativo en tiempo real</h2>
+
+    <div id="mensajes" style="border: 1px solid black; height: 300px; overflow-y: auto;"></div>
+
+    <input id="inputMensaje" placeholder="Escribe un mensaje..." />
+    <button onclick="enviar()">Enviar</button>
+
+<script>
+    const ws = new WebSocket("ws://localhost:8000");
+    const divMensajes = document.getElementById("mensajes");
+
+    ws.onmessage = (event) => {
+        divMensajes.innerHTML += `<p>${event.data}</p>`;
+        divMensajes.scrollTop = divMensajes.scrollHeight;
+    };
+
+    function enviar() {
+        const mensaje = document.getElementById("inputMensaje").value;
+        ws.send(mensaje);
+        document.getElementById("inputMensaje").value = "";
+    }
+</script>
+
+</body>
+</html>
